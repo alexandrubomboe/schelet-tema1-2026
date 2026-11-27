@@ -5,6 +5,9 @@ import model.DailyDocument;
 import model.DataType;
 import model.IntervalUtils;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 /**
  * One 15-minute interval of market data.
  * Every data type has its own subclass with its own measured values.
@@ -37,6 +40,14 @@ public abstract class MarketPoint {
      */
     public final String getInterval() {
         return IntervalUtils.indexToInterval(intervalIndex);
+    }
+
+    /**
+     * @return the moment when the interval starts, e.g. 2025-10-15T00:15
+     */
+    public final LocalDateTime getStartTime() {
+        LocalDateTime midnight = LocalDate.parse(date).atStartOfDay();
+        return midnight.plusMinutes((intervalIndex - 1) * IntervalUtils.MINUTES_PER_INTERVAL);
     }
 
     /**

@@ -2,6 +2,8 @@ package command;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import fileio.CommandInput;
+import model.point.MarketPoint;
+import repository.MarketDataRepository;
 import simulation.MarketPlatform;
 
 import java.io.IOException;
@@ -20,5 +22,11 @@ public final class PatchCommand extends DataCommand {
     public void execute(final MarketPlatform platform, final ArrayNode output)
             throws IOException {
         savePoints(platform, output);
+    }
+
+    @Override
+    protected String store(final MarketDataRepository repository, final MarketPoint point)
+            throws IOException {
+        return repository.update(point);
     }
 }

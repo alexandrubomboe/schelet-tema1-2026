@@ -83,4 +83,13 @@ public final class DailyDocument {
     public void setPoint(final MarketPoint point) {
         points[point.getIntervalIndex() - 1] = point;
     }
+
+    /**
+     * Empties a slot, so the interval has no data anymore.
+     *
+     * @param intervalIndex the index of the interval, between 1 and 96
+     */
+    public void clearPoint(final int intervalIndex) {
+        points[intervalIndex - 1] = null;
+    }
 }

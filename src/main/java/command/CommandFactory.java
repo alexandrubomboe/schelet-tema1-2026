@@ -24,6 +24,8 @@ public final class CommandFactory {
                 return new ImportCommand(input);
             case "patch":
                 return new PatchCommand(input);
+            case "get":
+                return new GetCommand(input);
             default:
                 return null;
         }

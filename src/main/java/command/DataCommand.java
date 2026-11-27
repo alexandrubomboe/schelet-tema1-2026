@@ -1,11 +1,12 @@
 package command;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import fileio.CommandInput;
 import fileio.MarketDataInput;
 import model.point.MarketPoint;
 import model.point.PointFactory;
+import output.ResponseBuilder;
+import repository.MarketDataRepository;
 import simulation.MarketPlatform;
 
 import java.io.IOException;
@@ -34,24 +35,21 @@ public abstract class DataCommand extends Command {
             throws IOException {
         for (MarketDataInput entry : data) {
             MarketPoint point = PointFactory.createPoint(entry);
-            String warning = platform.getRepository().save(point);
+            String warning = store(platform.getRepository(), point);
             if (warning != null) {
-                output.add(createWarning(output, point, warning));
+                output.add(ResponseBuilder.validationWarning(this, point, warning));
             }
         }
     }
 
-    private ObjectNode createWarning(final ArrayNode output, final MarketPoint point,
-                                     final String message) {
-        ObjectNode node = output.objectNode();
-        node.put("command", getName());
-        node.put("timestamp", getTimestamp());
-        node.put("status", "WARNING");
-        node.put("id", point.getDataType().name());
-        node.put("date", point.getDate());
-        node.put("interval", point.getInterval());
-        node.put("intervalIndex", point.getIntervalIndex());
-        node.put("message", message);
-        return node;
-    }
+    /**
+     * Puts one point in the repository. Import and patch do this differently.
+     *
+     * @param repository the data repository
+     * @param point the point to store
+     * @return null if the point was stored, otherwise the warning message
+     * @throws IOException if a template file cannot be read
+     */
+    protected abstract String store(MarketDataRepository repository, MarketPoint point)
+            throws IOException;
 }
