@@ -125,3 +125,5 @@ să știe ce comandă l-a apelat. Am preferat să împart metoda în `insert` ș
 O altă variantă la care m-am gândit a fost o clasă separată de validare pentru fiecare
 tip de date. Am renunțat, pentru că ar fi dublat numărul de clase fără să aducă
 nimic: regulile țin de datele punctului, deci e firesc să fie în clasa lui.
+
+Folosire AI: formatare si diacritice README
