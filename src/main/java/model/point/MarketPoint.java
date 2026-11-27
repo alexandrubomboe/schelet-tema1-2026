@@ -1,0 +1,52 @@
+package model.point;
+
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import model.DataType;
+import model.IntervalUtils;
+
+/**
+ * One 15-minute interval of market data.
+ * Every data type has its own subclass with its own measured values.
+ */
+public abstract class MarketPoint {
+    private final String date;
+    private final int intervalIndex;
+
+    protected MarketPoint(final String date, final int intervalIndex) {
+        this.date = date;
+        this.intervalIndex = intervalIndex;
+    }
+
+    /**
+     * @return the day of the point, as "yyyy-MM-dd"
+     */
+    public final String getDate() {
+        return date;
+    }
+
+    /**
+     * @return the index of the interval, between 1 and 96
+     */
+    public final int getIntervalIndex() {
+        return intervalIndex;
+    }
+
+    /**
+     * @return the interval as text, e.g. "00:00 - 00:15"
+     */
+    public final String getInterval() {
+        return IntervalUtils.indexToInterval(intervalIndex);
+    }
+
+    /**
+     * @return the data type this point belongs to
+     */
+    public abstract DataType getDataType();
+
+    /**
+     * Adds the values specific to this data type to an output JSON object.
+     *
+     * @param node the JSON object to write into
+     */
+    public abstract void writeFields(ObjectNode node);
+}
