@@ -3,7 +3,11 @@ package main;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import command.Command;
+import command.CommandFactory;
+import fileio.CommandInput;
 import fileio.InputLoader;
+import simulation.MarketPlatform;
 
 import java.io.File;
 import java.io.IOException;
@@ -30,23 +34,13 @@ public final class Main {
         InputLoader inputLoader = new InputLoader(inputPath);
         ArrayNode output = MAPPER.createArrayNode();
 
-        /*
-         * TODO Implement your function here
-         *
-         * How to add output to the output array?
-         * There are multiple ways to do this, here is one example:
-         *
-         *
-         * ObjectNode objectNode = MAPPER.createObjectNode();
-         * objectNode.put("field_name", "field_value");
-         *
-         * ArrayNode arrayNode = MAPPER.createArrayNode();
-         * arrayNode.add(objectNode);
-         *
-         * output.add(arrayNode);
-         * output.add(objectNode);
-         *
-         */
+        MarketPlatform platform = new MarketPlatform();
+        for (CommandInput commandInput : inputLoader.getCommands()) {
+            Command command = CommandFactory.createCommand(commandInput);
+            if (command != null) {
+                platform.run(command, output);
+            }
+        }
 
         File outputFile = new File(outputPath);
         outputFile.getParentFile().mkdirs();
