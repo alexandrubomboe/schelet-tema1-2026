@@ -1,6 +1,7 @@
 package model.point;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import model.DailyDocument;
 import model.DataType;
 import model.IntervalUtils;
 
@@ -42,6 +43,15 @@ public abstract class MarketPoint {
      * @return the data type this point belongs to
      */
     public abstract DataType getDataType();
+
+    /**
+     * Checks the business rules of this data type.
+     *
+     * @param document the document of the same day, in case the rule needs
+     *                 the points that are already stored (only GRID_LOAD does)
+     * @return null if the point is valid, otherwise the warning message
+     */
+    public abstract String validate(DailyDocument document);
 
     /**
      * Adds the values specific to this data type to an output JSON object.

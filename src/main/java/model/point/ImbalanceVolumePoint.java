@@ -1,6 +1,7 @@
 package model.point;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import model.DailyDocument;
 import model.DataType;
 
 /**
@@ -29,6 +30,25 @@ public final class ImbalanceVolumePoint extends MarketPoint {
     @Override
     public DataType getDataType() {
         return DataType.IMBALANCE_VOLUME;
+    }
+
+    @Override
+    public String validate(final DailyDocument document) {
+        if (positiveImbalanceVol == null) {
+            return "PositiveImbalanceVol is null; interval skipped.";
+        }
+        if (positiveImbalanceVol < 0) {
+            return "PositiveImbalanceVol " + positiveImbalanceVol
+                    + " is below the minimum allowed value 0; interval skipped.";
+        }
+        if (negativeImbalanceVol == null) {
+            return "NegativeImbalanceVol is null; interval skipped.";
+        }
+        if (negativeImbalanceVol < 0) {
+            return "NegativeImbalanceVol " + negativeImbalanceVol
+                    + " is below the minimum allowed value 0; interval skipped.";
+        }
+        return null;
     }
 
     @Override

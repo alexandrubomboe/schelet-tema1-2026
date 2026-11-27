@@ -1,6 +1,7 @@
 package model.point;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import model.DailyDocument;
 import model.DataType;
 
 /**
@@ -29,6 +30,25 @@ public final class GridLoadPredictionPoint extends MarketPoint {
     @Override
     public DataType getDataType() {
         return DataType.GRID_LOAD_PREDICTION;
+    }
+
+    @Override
+    public String validate(final DailyDocument document) {
+        if (quantity == null) {
+            return "Quantity is null; interval skipped.";
+        }
+        if (quantity < 0) {
+            return "Quantity " + quantity
+                    + " is below the minimum allowed value 0; interval skipped.";
+        }
+        if (reservesRequiredMW == null) {
+            return "ReservesRequiredMW is null; interval skipped.";
+        }
+        if (reservesRequiredMW <= 0) {
+            return "ReservesRequiredMW " + reservesRequiredMW
+                    + " is not positive; interval skipped.";
+        }
+        return null;
     }
 
     @Override

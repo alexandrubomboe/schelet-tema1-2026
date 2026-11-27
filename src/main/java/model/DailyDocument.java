@@ -61,6 +61,21 @@ public final class DailyDocument {
     }
 
     /**
+     * Searches backwards for the closest earlier interval that has data.
+     *
+     * @param intervalIndex the index we start from (this one is not included)
+     * @return the closest earlier stored point, or null if there is none
+     */
+    public MarketPoint findPreviousPoint(final int intervalIndex) {
+        for (int i = intervalIndex - 1; i >= 1; i--) {
+            if (getPoint(i) != null) {
+                return getPoint(i);
+            }
+        }
+        return null;
+    }
+
+    /**
      * Stores a point in its slot, replacing whatever was there before.
      *
      * @param point the point to store

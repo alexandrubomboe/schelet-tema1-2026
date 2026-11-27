@@ -1,6 +1,7 @@
 package model.point;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import model.DailyDocument;
 import model.DataType;
 
 /**
@@ -29,6 +30,25 @@ public final class ImbalancePricePoint extends MarketPoint {
     @Override
     public DataType getDataType() {
         return DataType.IMBALANCE_PRICE;
+    }
+
+    @Override
+    public String validate(final DailyDocument document) {
+        if (positiveImbalancePrice == null) {
+            return "PositiveImbalancePrice is null; interval skipped.";
+        }
+        if (Math.abs(positiveImbalancePrice) > MarketLimits.MAX_IMBALANCE_PRICE) {
+            return "PositiveImbalancePrice " + positiveImbalancePrice
+                    + " exceeds the maximum allowed value 15000 EUR/MWh; interval skipped.";
+        }
+        if (negativeImbalancePrice == null) {
+            return "NegativeImbalancePrice is null; interval skipped.";
+        }
+        if (Math.abs(negativeImbalancePrice) > MarketLimits.MAX_IMBALANCE_PRICE) {
+            return "NegativeImbalancePrice " + negativeImbalancePrice
+                    + " exceeds the maximum allowed value 15000 EUR/MWh; interval skipped.";
+        }
+        return null;
     }
 
     @Override
